@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "treefy-terminal"
+version = "1.0.0"
+description = "A workspace-scoped terminal filesystem explorer and command-line toolkit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+tui = ["windows-curses; sys_platform == 'win32'"]
+
+[project.scripts]
+treefy = "treefy_cli:main"
+
+[tool.setuptools]
+py-modules = ["treefy_cli", "treefy_fs", "treefy_storage", "treefy_ui"]
